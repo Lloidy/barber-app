@@ -21,11 +21,13 @@ app.use(cors());
 app.use(express.json());
 
 // Статические файлы: фронтенд и загрузки
-const frontendDist = path.join(__dirname, '../frontend/dist');
+// Фронтенд в /app/server/frontend/dist (относительно __dirname=/app/server)
+const frontendDist = path.join(__dirname, 'frontend/dist');
 const uploadsPath = path.join(__dirname, 'uploads/appointments');
 
 console.log(`📂 Frontend dist path: ${frontendDist}`);
 console.log(`📂 Uploads path: ${uploadsPath}`);
+console.log(`📂 Frontend exists: ${fs.existsSync(frontendDist)}`);
 
 app.use(express.static(frontendDist));
 app.use('/uploads', express.static(uploadsPath));
