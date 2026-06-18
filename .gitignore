@@ -1,0 +1,14 @@
+node_modules/
+*.log
+.env
+server/database.db
+server/uploads/*
+!server/uploads/.gitkeep
+exports/
+frontend/dist/
+frontend/node_modules/
+server/node_modules/
+.DS_Store
+docker-compose.yml
+Dockerfile
+.dockerignore

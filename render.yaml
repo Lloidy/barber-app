@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: barber-app
+    env: docker
+    region: oregon
+    plan: free
+    healthCheckPath: /api/clients
+    disk:
+      name: barber-data
+      mountPath: /tmp
+      sizeGB: 1
