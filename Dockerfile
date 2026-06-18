@@ -3,13 +3,13 @@ FROM node:20-slim AS frontend-builder
 
 WORKDIR /app/frontend
 
-# Копируем ТОЛЬКО package файлы (не node_modules благодаря .dockerignore)
+# Копируем package файлы
 COPY frontend/package*.json ./
 
-# Устанавливаем зависимости ВНУТРИ контейнера
+# Устанавливаем зависимости
 RUN npm ci
 
-# Копируем исходники
+# Копируем исходники фронтенда
 COPY frontend/ ./
 
 # Собираем
@@ -28,22 +28,20 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     wget \
     && rm -rf /var/lib/apt/lists/*
 
-# Копируем ТОЛЬКО package файлы бэкенда
+# Копируем package файлы бэкенда
 COPY server/package*.json ./server/
-
-# Переходим в папку сервера
 WORKDIR /app/server
 
-# Устанавливаем зависимости ВНУТРИ контейнера (компиляция sqlite3 для Linux)
+# Устанавливаем зависимости
 RUN npm ci
 
-# Копируем исходники бэкенда (не включая node_modules)
+# Копируем исходники бэкенда
 COPY server/ ./
 
-# Копируем собранный фронтенд
-COPY --from=frontend-builder /app/frontend/dist /app/frontend/dist
+# Копируем собранный фронтенд В ПРАВИЛЬНУЮ ПАПКУ
+COPY --from=frontend-builder /app/frontend/dist ./frontend/dist
 
-# Создаем директории для данных
+# Создаем директории
 RUN mkdir -p /app/server/database /app/server/uploads/appointments
 
 # Рабочая директория

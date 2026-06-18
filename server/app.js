@@ -21,8 +21,14 @@ app.use(cors());
 app.use(express.json());
 
 // Статические файлы: фронтенд и загрузки
-app.use(express.static(path.join(__dirname, '../frontend/dist')));
-app.use('/uploads', express.static(uploadsDir));
+const frontendDist = path.join(__dirname, '../frontend/dist');
+const uploadsPath = path.join(__dirname, 'uploads/appointments');
+
+console.log(`📂 Frontend dist path: ${frontendDist}`);
+console.log(`📂 Uploads path: ${uploadsPath}`);
+
+app.use(express.static(frontendDist));
+app.use('/uploads', express.static(uploadsPath));
 
 // Routes
 const apiRouter = require('./routes/api');
